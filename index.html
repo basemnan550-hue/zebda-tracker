@@ -64,7 +64,7 @@ td i{font-style:normal;color:var(--mut);font-size:12px}
 #cp{min-height:36px;padding:0 12px;font-size:14px}
 .gdl{text-align:center;padding:6px 10px;display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:12px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;font-size:16px}
 .gdl:hover{filter:brightness(1.08)}
-.dla{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;font-size:15px}.dla:hover{filter:brightness(1.08)}.dla[hidden]{display:none}
+.dla{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;font-size:15px}.dla:hover{filter:brightness(1.08)}.dla.off{background:var(--card);color:var(--mut);border:1px dashed var(--line);cursor:default}.dla.off:hover{filter:none}
 .dl summary{background:transparent!important;color:var(--mut)!important;border:1px solid var(--line);min-height:40px!important;font-size:14px}
 .sl{display:flex;align-items:center;gap:8px;cursor:pointer}.sl input{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}
 .g{display:flex;flex-direction:column}.g table{margin-bottom:auto}
@@ -82,7 +82,7 @@ td i{font-style:normal;color:var(--mut);font-size:12px}
 .ch.cl{border-color:#ffb27a}
 .ch.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .dla{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800}
-.dla[hidden]{display:none}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -106,7 +106,7 @@ document.getElementById('gate').remove()}catch(e){gm.textContent='تعذّر ا�
 <div class="bar"><div class="w">
 <button id="all">اختيار الكل</button>
 <button id="none">إلغاء الاختيار</button>
-<a id="dlall" class="dla" href="#" target="_blank" rel="noopener" hidden>تحميل المختار</a>
+<a id="dlall" class="dla off" href="#" target="_blank" rel="noopener">⬇️ تحميل المختار</a>
 <span class="sel" id="sel">علّم على صف كامل أو على مواد معينة</span>
 </div></div>
 <main><div class="w">
@@ -118,16 +118,6 @@ document.getElementById('gate').remove()}catch(e){gm.textContent='تعذّر ا�
 </div>
 <div class="chips"><span>أسود:</span><button type="button" class="ch" data-f="20">💰 20 فلس</button><button type="button" class="ch" data-f="25">💰 25 فلس</button><button type="button" class="ch" data-f="30">💰 30 فلس</button><button type="button" class="ch" data-f="35">💰 35 فلس</button><button type="button" class="ch" data-f="40">💰 40 فلس</button><button type="button" class="ch" data-f="45">💰 45 فلس</button><button type="button" class="ch" data-f="50">💰 50 فلس</button></div><div class="chips"><span>ملوّن:</span><button type="button" class="ch cl" data-f="80">💰 80 فلس</button><button type="button" class="ch cl" data-f="90">💰 90 فلس</button><button type="button" class="ch cl" data-f="100">💰 100 فلس</button><button type="button" class="ch cl" data-f="110">💰 110 فلس</button><button type="button" class="ch cl" data-f="120">💰 120 فلس</button><button type="button" class="ch cl" data-f="130">💰 130 فلس</button><button type="button" class="ch cl" data-f="140">💰 140 فلس</button><button type="button" class="ch cl" data-f="150">💰 150 فلس</button></div>
 <p class="hint">علّم على الصفوف أو المواد تحت، والسعر بيتحسب لوحده. سعر الورقة بيتحفظ على الجهاز ده.</p></section>
-<section class="bm" id="bm"><p class="ext">⬇️ تحميل الزبدة مباشرة بأسامي مرتبة</p>
-<h2>أول مرة بس: جهّز التحميل التلقائي</h2>
-<p style="margin:0 0 8px;color:var(--ink)"><b>الطريقة الأسهل (ضغطة واحدة):</b> لو سكربت Tampermonkey «تحميل الزبدة من علا» متركّب، اضغط زرار «تحميل…» البرتقالي تحت والملفات هتنزل لوحدها أول ما صفحة علا تفتح. خلّي فولدر التنزيلات في Chrome هو «سحب طباعه اسود».</p>
-<p style="margin:0 0 6px;color:var(--ink)"><b>من غير Tampermonkey:</b></p>
-<ol>
-<li>اسحب الزرار البرتقالي ده لشريط المفضلة في Chrome: <a class="bmb" id="bml" href="#">⬇️ تحميل الزبدة</a> <button id="cp" type="button">أو انسخ الكود</button> <span id="cpm"></span></li>
-<li>علّم على الصف أو المواد تحت واضغط زرار «تحميل…» البرتقالي، هتفتح صفحة علا (لازم تكون مسجّل دخول).</li>
-<li>في صفحة علا اضغط «⬇️ تحميل الزبدة» من شريط المفضلة، والملفات هتنزل لوحدها بأسامي زي «صف 7 - العلوم - الزبدة المحلولة.pdf».</li>
-</ol>
-<p>لو Chrome سألك «تنزيل ملفات متعددة» اختار «سماح». الملفات بتنزل في فولدر التنزيلات بتاع المتصفح، وممكن تخليه «سحب طباعه اسود» من إعدادات Chrome ← التنزيلات. لو نسخت الكود: اعمل إشارة مرجعية جديدة والصق الكود مكان الرابط (URL).</p></section>
 <div class="grid" id="grid"></div>
 <p class="note">الأرقام متعدّة من ملفات علا يوم 18 ديسمبر 2026. الحساب على وجه واحد: كل صفحة = ورقة. الصف 10 بالمقرر العادي (من غير المسارات). القرآن والدستور مش محسوبين.</p>
 </div></main>
@@ -152,7 +142,7 @@ const d=$('d'+g.id),idx=on.map(x=>+x.id.split('_')[1]);
 if(on.length&&on.length<b.length){d.href=zl(g,idx);d.textContent='تحميل المختار ('+on.length+' مواد)'}else{d.href=zl(g,g.subs.map((_,i)=>i));d.textContent='تحميل '+g.name}
 if(on.length)idx.forEach(i=>{const y=g.subs[i];A.push(fid(y[2])+'|'+fname(g,y[0]))});
 if(on.length){ng++;n.push(on.length===b.length?g.name:g.name+' ('+on.length+' مواد)')}}
-const da=$('dlall');da.hidden=!A.length;da.href='https://www.uula.com/kw/home#zbd='+encodeURIComponent(A.join(';'));da.textContent='⬇️ تحميل المختار ('+ng+(ng>1?' صفوف':' صف')+'، '+s+' ورقة)';
+const da=$('dlall');da.classList.toggle('off',!A.length);if(!A.length){da.href='#';da.textContent='⬇️ تحميل المختار: علّم على الصفوف الأول'}else{da.href='https://www.uula.com/kw/home#zbd='+encodeURIComponent(A.join(';'));da.textContent='⬇️ تحميل المختار ('+ng+(ng>1?' صفوف':' صف')+'، '+s+' ورقة)'}
 $('ts').textContent=fmt(s);window.__sh=s;calc();$('sel').textContent=n.length?'المختار: '+n.join('، '):'علّم على صف كامل أو على مواد معينة'}
 grid.addEventListener('change',e=>{const t=e.target;if(t.id&&t.id[0]==='k'){const g=G.find(x=>x.id===t.dataset.g);subs(g).forEach(x=>x.checked=t.checked)}upd()});
 $('all').onclick=()=>{G.forEach(g=>subs(g).forEach(x=>x.checked=true));upd()};
@@ -165,11 +155,8 @@ $('cn').addEventListener('input',calc);
 const mark=()=>{const f=Math.round((parseFloat($('pr').value)||0)*1000);document.querySelectorAll('.ch').forEach(b=>b.classList.toggle('on',+b.dataset.f===f))};
 document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{$('pr').value=(b.dataset.f/1000).toFixed(3);$('pr').dispatchEvent(new Event('input',{bubbles:true}))});
 $('pr').addEventListener('input',mark);mark();
+$('dlall').addEventListener('click',e=>{if($('dlall').classList.contains('off'))e.preventDefault()});
 window.upd=upd;upd();
-const BMC=`(async()=>{let h=location.hash;if(h.indexOf('#zbd=')!==0){alert('افتح صفحة علا من زرار التحميل في متتبع الزبدة الأول');return}try{h=decodeURIComponent(h.slice(5))}catch(e){h=h.slice(5)}const L=h.split(';').map(x=>x.split('|'));let ok=0,bad=[];for(const [id,n] of L){try{const r=await fetch('/backend/assets/study_guide/'+id+'?download=true',{credentials:'include'});if(!r.ok)throw new Error(r.status);const b=await r.blob();if(b.size<1000)throw new Error('size');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n+'.pdf';document.body.appendChild(a);a.click();a.remove();ok++;await new Promise(s=>setTimeout(s,900))}catch(e){bad.push(n)}}alert('اتنزّل '+ok+' من '+L.length+' ملف'+(bad.length?'\\nماتنزلش: '+bad.join('، ')+'\\nاتأكد إنك مسجّل دخول على علا':''))})()`;
-const BM='javascript:'+encodeURIComponent(BMC);
-const bml=$('bml');bml.href=BM;bml.addEventListener('click',e=>{e.preventDefault();$('cpm').textContent='اسحبه لشريط المفضلة، مش تضغط عليه هنا'});
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(BM);$('cpm').textContent='اتنسخ ✓'}catch(e){const t=document.createElement('textarea');t.value=BM;t.style.cssText='width:100%;height:80px;margin-top:8px';$('cp').after(t);t.select();$('cpm').textContent='انسخ الكود من المربع'}};
 const hd=document.querySelector('header'),hsp=document.createElement('div');hd.after(hsp);const fit=()=>{if(!hd.classList.contains('mini'))hsp.style.height=hd.offsetHeight+'px'};fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('scroll',()=>{const y=scrollY;if(y>80)hd.classList.add('mini');else if(y<20)hd.classList.remove('mini')},{passive:true});
 }
 </script>
