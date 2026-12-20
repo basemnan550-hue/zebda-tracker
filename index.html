@@ -90,7 +90,7 @@ td i{font-style:normal;color:var(--mut);font-size:12px}
 <div id="gate" style="position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 20px Cairo,sans-serif;color:var(--ink)"><p id="gm">جاري التحميل…</p></div>
 <script>
 (async()=>{const k=new URLSearchParams(location.search).get('k')||'',gm=document.getElementById('gm');
-try{const o=location.hostname.split('.')[0],rp=location.pathname.split('/').filter(Boolean)[0];let c;try{const r=await fetch('https://api.github.com/repos/'+o+'/'+rp+'/contents/links.json?t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;c=await r.json()}catch(e){c=await (await fetch('links.json?t='+Date.now(),{cache:'no-store'})).json()}
+try{const o=location.hostname.split('.')[0],rp=location.pathname.split('/').filter(Boolean)[0];let c;try{const r=await fetch('https://api.github.com/repos/'+o+'/'+rp+'/contents/links.json?t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store',signal:AbortSignal.timeout(5000)});if(!r.ok)throw 0;c=await r.json()}catch(e){c=await (await fetch('links.json?t='+Date.now(),{cache:'no-store'})).json()}
 const l=(c.links||[]).find(x=>x.code===k);
 if(!c.enabled){gm.textContent='المتتبع متوقف مؤقتًا. تواصل مع مكتبة ميكي ماوس.';return}
 if(!l||!l.on){gm.textContent='اللينك ده مش مفعّل. تواصل مع مكتبة ميكي ماوس.';return}
@@ -118,6 +118,16 @@ document.getElementById('gate').remove()}catch(e){gm.textContent='تعذّر ا�
 </div>
 <div class="chips"><span>أسود:</span><button type="button" class="ch" data-f="20">💰 20 فلس</button><button type="button" class="ch" data-f="25">💰 25 فلس</button><button type="button" class="ch" data-f="30">💰 30 فلس</button><button type="button" class="ch" data-f="35">💰 35 فلس</button><button type="button" class="ch" data-f="40">💰 40 فلس</button><button type="button" class="ch" data-f="45">💰 45 فلس</button><button type="button" class="ch" data-f="50">💰 50 فلس</button></div><div class="chips"><span>ملوّن:</span><button type="button" class="ch cl" data-f="80">💰 80 فلس</button><button type="button" class="ch cl" data-f="90">💰 90 فلس</button><button type="button" class="ch cl" data-f="100">💰 100 فلس</button><button type="button" class="ch cl" data-f="110">💰 110 فلس</button><button type="button" class="ch cl" data-f="120">💰 120 فلس</button><button type="button" class="ch cl" data-f="130">💰 130 فلس</button><button type="button" class="ch cl" data-f="140">💰 140 فلس</button><button type="button" class="ch cl" data-f="150">💰 150 فلس</button></div>
 <p class="hint">علّم على الصفوف أو المواد تحت، والسعر بيتحسب لوحده. سعر الورقة بيتحفظ على الجهاز ده.</p></section>
+<section class="bm" id="bm"><p class="ext">⬇️ تحميل الزبدة مباشرة بأسامي مرتبة</p>
+<h2>أول مرة بس: جهّز التحميل التلقائي</h2>
+<p style="margin:0 0 8px;color:var(--ink)"><b>الطريقة الأسهل (ضغطة واحدة):</b> لو سكربت Tampermonkey «تحميل الزبدة من علا» متركّب، اضغط زرار «تحميل…» البرتقالي تحت والملفات هتنزل لوحدها أول ما صفحة علا تفتح. خلّي فولدر التنزيلات في Chrome هو «سحب طباعه اسود».</p>
+<p style="margin:0 0 6px;color:var(--ink)"><b>من غير Tampermonkey:</b></p>
+<ol>
+<li>اسحب الزرار البرتقالي ده لشريط المفضلة في Chrome: <a class="bmb" id="bml" href="#">⬇️ تحميل الزبدة</a> <button id="cp" type="button">أو انسخ الكود</button> <span id="cpm"></span></li>
+<li>علّم على الصف أو المواد تحت واضغط زرار «تحميل…» البرتقالي، هتفتح صفحة علا (لازم تكون مسجّل دخول).</li>
+<li>في صفحة علا اضغط «⬇️ تحميل الزبدة» من شريط المفضلة، والملفات هتنزل لوحدها بأسامي زي «صف 7 - العلوم - الزبدة المحلولة.pdf».</li>
+</ol>
+<p>لو Chrome سألك «تنزيل ملفات متعددة» اختار «سماح». الملفات بتنزل في فولدر التنزيلات بتاع المتصفح، وممكن تخليه «سحب طباعه اسود» من إعدادات Chrome ← التنزيلات. لو نسخت الكود: اعمل إشارة مرجعية جديدة والصق الكود مكان الرابط (URL).</p></section>
 <div class="grid" id="grid"></div>
 <p class="note">الأرقام متعدّة من ملفات علا يوم 18 ديسمبر 2026. الحساب على وجه واحد: كل صفحة = ورقة. الصف 10 بالمقرر العادي (من غير المسارات). القرآن والدستور مش محسوبين.</p>
 </div></main>
@@ -156,6 +166,10 @@ const mark=()=>{const f=Math.round((parseFloat($('pr').value)||0)*1000);document
 document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{$('pr').value=(b.dataset.f/1000).toFixed(3);$('pr').dispatchEvent(new Event('input',{bubbles:true}))});
 $('pr').addEventListener('input',mark);mark();
 window.upd=upd;upd();
+const BMC=`(async()=>{let h=location.hash;if(h.indexOf('#zbd=')!==0){alert('افتح صفحة علا من زرار التحميل في متتبع الزبدة الأول');return}try{h=decodeURIComponent(h.slice(5))}catch(e){h=h.slice(5)}const L=h.split(';').map(x=>x.split('|'));let ok=0,bad=[];for(const [id,n] of L){try{const r=await fetch('/backend/assets/study_guide/'+id+'?download=true',{credentials:'include'});if(!r.ok)throw new Error(r.status);const b=await r.blob();if(b.size<1000)throw new Error('size');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n+'.pdf';document.body.appendChild(a);a.click();a.remove();ok++;await new Promise(s=>setTimeout(s,900))}catch(e){bad.push(n)}}alert('اتنزّل '+ok+' من '+L.length+' ملف'+(bad.length?'\\nماتنزلش: '+bad.join('، ')+'\\nاتأكد إنك مسجّل دخول على علا':''))})()`;
+const BM='javascript:'+encodeURIComponent(BMC);
+const bml=$('bml');bml.href=BM;bml.addEventListener('click',e=>{e.preventDefault();$('cpm').textContent='اسحبه لشريط المفضلة، مش تضغط عليه هنا'});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(BM);$('cpm').textContent='اتنسخ ✓'}catch(e){const t=document.createElement('textarea');t.value=BM;t.style.cssText='width:100%;height:80px;margin-top:8px';$('cp').after(t);t.select();$('cpm').textContent='انسخ الكود من المربع'}};
 const hd=document.querySelector('header'),hsp=document.createElement('div');hd.after(hsp);const fit=()=>{if(!hd.classList.contains('mini'))hsp.style.height=hd.offsetHeight+'px'};fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('scroll',()=>{const y=scrollY;if(y>80)hd.classList.add('mini');else if(y<20)hd.classList.remove('mini')},{passive:true});
 }
 </script>
