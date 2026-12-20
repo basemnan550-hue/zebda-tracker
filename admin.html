@@ -43,8 +43,8 @@ td button{min-height:36px;padding:0 10px;font-size:14px}
 <main><div class="w">
 
 <section class="box" id="login"><h2>الدخول</h2>
-<div class="row"><input id="tok" type="password" autocomplete="off" placeholder="مفتاح GitHub (Token)"><button class="p" id="go">دخول</button></div>
-<p class="msg">المفتاح بيتحفظ على الجهاز ده بس. بيتعمل مرة واحدة من إعدادات GitHub (الطريقة في ملف «اقرأني»).</p>
+<div class="row"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" dir="ltr"><button class="p" id="go">دخول</button></div>
+<p class="msg">المفتاح بيتحفظ على الجهاز ده بس. بيتعمل مرة واحدة من إعدادات GitHub (<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--acc)">اعمل مفتاح من هنا</a>).</p>
 <p class="msg" id="lm"></p></section>
 
 <div id="app" hidden>
@@ -66,7 +66,7 @@ const $=i=>document.getElementById(i);
 const [owner]=location.hostname.split('.'),repo=location.pathname.split('/').filter(Boolean)[0]||'';
 const API=`https://api.github.com/repos/${owner}/${repo}/contents/links.json`;
 const base=location.origin+'/'+repo+'/';
-let T=localStorage.getItem('zbd_tok')||'',C=null,sha='',busy=false;
+let T=(localStorage.getItem('zbd_tok')||'').replace(/[^\x21-\x7e]/g,''),C=null,sha='',busy=false;
 const H=()=>({Authorization:'Bearer '+T,Accept:'application/vnd.github+json'});
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(const x of b)r+=String.fromCharCode(x);return btoa(r)};
@@ -95,7 +95,7 @@ const l={name:n,code:code(),on:true,created:new Date().toISOString().slice(0,10)
 $('gtg').onclick=()=>{C.enabled=!C.enabled;save(C.enabled?'تشغيل المتتبع':'إيقاف المتتبع')};
 $('out').onclick=()=>{localStorage.removeItem('zbd_tok');location.reload()};
 async function enter(){$('lm').textContent='جاري الدخول…';try{await load();localStorage.setItem('zbd_tok',T);$('login').hidden=true;$('app').hidden=false;draw()}catch(e){$('lm').textContent='المفتاح غلط أو مالوش صلاحية على الريبو ('+e.message+').'}}
-$('go').onclick=()=>{T=$('tok').value.trim();if(T)enter()};
+$('go').onclick=()=>{T=$('tok').value.replace(/[^\x21-\x7e]/g,'');if(!/^(github_pat_|ghp_)\w{20,}$/.test(T)){$('lm').textContent='ده مش مفتاح GitHub. المفتاح بيبدأ بـ github_pat_ وبيتعمل من صفحة Fine-grained tokens على GitHub، انسخه والصقه هنا.';return}enter()};
 $('tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 if(T)enter();
 </script>
