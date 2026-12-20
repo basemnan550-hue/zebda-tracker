@@ -71,11 +71,11 @@ const H=()=>({Authorization:'Bearer '+T,Accept:'application/vnd.github+json'});
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(const x of b)r+=String.fromCharCode(x);return btoa(r)};
 async function load(){const r=await fetch(API+'?t='+Date.now(),{headers:H(),cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();sha=j.sha;C=JSON.parse(b64d(j.content));C.links=C.links||[]}
-async function save(note){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);$('sm').textContent='جاري الحفظ…';
+async function save(note){if(busy)return false;busy=true;let ok=false;document.querySelectorAll('button').forEach(b=>b.disabled=true);$('sm').textContent='جاري الحفظ…';
 try{const r=await fetch(API,{method:'PUT',headers:H(),body:JSON.stringify({message:note,content:b64e(JSON.stringify(C,null,2)+'\n'),sha})});
-if(r.status===409){await load();$('sm').textContent='اتغيّر من مكان تاني، اتحدّث. جرّب تاني.'}else if(!r.ok)throw new Error(r.status);else{sha=(await r.json()).content.sha;$('sm').textContent='اتحفظ ✓'}}
-catch(e){$('sm').textContent='ما اتحفظش ('+e.message+'). اتأكد من النت والمفتاح.';await load().catch(()=>{})}
-busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);draw()}
+if(r.status===409){await load();$('sm').textContent='اتغيّر من مكان تاني، اتحدّث. جرّب تاني.'}else if(!r.ok)throw new Error(r.status);else{sha=(await r.json()).content.sha;ok=true;$('sm').textContent='اتحفظ ✓'}}
+catch(e){$('sm').textContent=e.message=='403'||e.message=='404'?'ما اتحفظش: المفتاح مالوش صلاحية كتابة. اعمل مفتاح جديد وخلي Contents = Read and write، وبعدين دوس «خروج» وادخل بيه.':'ما اتحفظش ('+e.message+'). اتأكد من النت.';await load().catch(()=>{})}
+busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);draw();return ok}
 const url=c=>base+'?k='+c;
 function draw(){$('gst').textContent=C.enabled?'شغّال':'متوقف';$('gst').className='st '+(C.enabled?'on':'off');
 const g=$('gtg');g.textContent=C.enabled?'إيقاف الكل':'تشغيل';g.className='tg '+(C.enabled?'off':'on');
@@ -91,7 +91,7 @@ const del=document.createElement('button');del.textContent='حذف';del.onclick=
 d.append(cp,tg,del);a.append(d);tr.append(n,s,a);tb.append(tr)}}
 const code=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(8));return[...r].map(x=>a[x%a.length]).join('')};
 $('add').onclick=()=>{const n=$('nm').value.trim();if(!n){$('am').textContent='اكتب الاسم الأول';return}
-const l={name:n,code:code(),on:true,created:new Date().toISOString().slice(0,10)};C.links.unshift(l);$('nm').value='';$('am').textContent='اتعمل: '+url(l.code);save('لينك جديد '+n)};
+const l={name:n,code:code(),on:true,created:new Date().toISOString().slice(0,10)};C.links.unshift(l);$('am').textContent='جاري الإنشاء…';save('لينك جديد '+n).then(ok=>{if(ok){$('nm').value='';$('am').textContent='اتعمل ✓ '+url(l.code)}else $('am').textContent=$('sm').textContent})};
 $('gtg').onclick=()=>{C.enabled=!C.enabled;save(C.enabled?'تشغيل المتتبع':'إيقاف المتتبع')};
 $('out').onclick=()=>{localStorage.removeItem('zbd_tok');location.reload()};
 async function enter(){$('lm').textContent='جاري الدخول…';try{await load();localStorage.setItem('zbd_tok',T);$('login').hidden=true;$('app').hidden=false;draw()}catch(e){$('lm').textContent='المفتاح غلط أو مالوش صلاحية على الريبو ('+e.message+').'}}
