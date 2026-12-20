@@ -2,6 +2,12 @@
   "enabled": true,
   "links": [
     {
+      "name": "محمد",
+      "code": "3b9d5gjm",
+      "on": true,
+      "created": "2026-12-20"
+    },
+    {
       "name": "basem550",
       "code": "8kzeraha",
       "on": true,
