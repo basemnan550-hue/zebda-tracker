@@ -89,7 +89,7 @@ td i{font-style:normal;color:var(--mut);font-size:12px}
 <div id="gate" style="position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 20px Cairo,sans-serif;color:var(--ink)"><p id="gm">جاري التحميل…</p></div>
 <script>
 (async()=>{const k=new URLSearchParams(location.search).get('k')||'',gm=document.getElementById('gm');
-try{const r=await fetch('links.json?t='+Date.now(),{cache:'no-store'});const c=await r.json();
+try{const o=location.hostname.split('.')[0],rp=location.pathname.split('/').filter(Boolean)[0];let c;try{const r=await fetch('https://api.github.com/repos/'+o+'/'+rp+'/contents/links.json?t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;c=await r.json()}catch(e){c=await (await fetch('links.json?t='+Date.now(),{cache:'no-store'})).json()}
 const l=(c.links||[]).find(x=>x.code===k);
 if(!c.enabled){gm.textContent='المتتبع متوقف مؤقتًا. تواصل مع مكتبة ميكي ماوس.';return}
 if(!l||!l.on){gm.textContent='اللينك ده مش مفعّل. تواصل مع مكتبة ميكي ماوس.';return}
