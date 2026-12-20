@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>لوحة الأدمن – متتبع الزبدة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mut:light-dark(#5b6b80,#9fb2c8);--card:light-dark(#f3f8fc,#122238);--line:light-dark(#d9e6f1,#1f3550);--acc:#ff7a1a;--ok:#1f9d55;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif}
+header{background:#10223a;color:#fff;padding:18px 16px}
+.w{max-width:900px;margin:0 auto}
+h1{margin:0;font-size:28px;font-weight:800}
+header p{margin:2px 0 0;opacity:.8;font-size:14px}
+main{padding:18px 16px 40px}
+.box{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px}
+.box h2{margin:0 0 10px;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input{font:600 15px Cairo,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 220px}
+button{font:700 15px Cairo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.st{font-weight:800;font-size:20px}
+.on{color:var(--ok)}.off{color:var(--bad)}
+.tg{min-width:120px}
+.tg.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.tg.off{background:var(--bad);border-color:var(--bad);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:middle}
+th{font-size:13px;color:var(--mut);border-top:0}
+td code{font-size:13px;color:var(--mut);direction:ltr;display:inline-block}
+td .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+td button{min-height:36px;padding:0 10px;font-size:14px}
+.msg{font-size:14px;color:var(--mut);margin-top:8px;min-height:1.4em}
+.empty{color:var(--mut);text-align:center;padding:16px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>لوحة الأدمن</h1><p>متتبع مذكرات الزبدة: لينكات الزباين والتشغيل والإيقاف</p></div></header>
+<main><div class="w">
+
+<section class="box" id="login"><h2>الدخول</h2>
+<div class="row"><input id="tok" type="password" autocomplete="off" placeholder="مفتاح GitHub (Token)"><button class="p" id="go">دخول</button></div>
+<p class="msg">المفتاح بيتحفظ على الجهاز ده بس. بيتعمل مرة واحدة من إعدادات GitHub (الطريقة في ملف «اقرأني»).</p>
+<p class="msg" id="lm"></p></section>
+
+<div id="app" hidden>
+<section class="box"><div class="sw"><div><h2 style="margin:0">المتتبع كله</h2><span class="st" id="gst"></span></div><button class="tg" id="gtg"></button></div>
+<p class="msg">الإيقاف هنا بيقفل كل اللينكات مرة واحدة. التغيير بيوصل للزباين خلال دقيقة لـ 10 دقايق.</p></section>
+
+<section class="box"><h2>لينك جديد</h2>
+<div class="row"><input id="nm" placeholder="اسم الزبون أو المكتبة"><button class="p" id="add">إنشاء لينك</button></div>
+<p class="msg" id="am"></p></section>
+
+<section class="box"><h2>اللينكات <span id="cnt" style="color:var(--mut);font-size:15px"></span></h2>
+<table><thead><tr><th>الاسم</th><th>الحالة</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+<p class="msg" id="sm"></p></section>
+<p style="text-align:center"><button id="out">خروج</button></p>
+</div>
+</div></main>
+<script>
+const $=i=>document.getElementById(i);
+const [owner]=location.hostname.split('.'),repo=location.pathname.split('/').filter(Boolean)[0]||'';
+const API=`https://api.github.com/repos/${owner}/${repo}/contents/links.json`;
+const base=location.origin+'/'+repo+'/';
+let T=localStorage.getItem('zbd_tok')||'',C=null,sha='',busy=false;
+const H=()=>({Authorization:'Bearer '+T,Accept:'application/vnd.github+json'});
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(const x of b)r+=String.fromCharCode(x);return btoa(r)};
+async function load(){const r=await fetch(API+'?t='+Date.now(),{headers:H(),cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();sha=j.sha;C=JSON.parse(b64d(j.content));C.links=C.links||[]}
+async function save(note){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);$('sm').textContent='جاري الحفظ…';
+try{const r=await fetch(API,{method:'PUT',headers:H(),body:JSON.stringify({message:note,content:b64e(JSON.stringify(C,null,2)+'\n'),sha})});
+if(r.status===409){await load();$('sm').textContent='اتغيّر من مكان تاني، اتحدّث. جرّب تاني.'}else if(!r.ok)throw new Error(r.status);else{sha=(await r.json()).content.sha;$('sm').textContent='اتحفظ ✓'}}
+catch(e){$('sm').textContent='ما اتحفظش ('+e.message+'). اتأكد من النت والمفتاح.';await load().catch(()=>{})}
+busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);draw()}
+const url=c=>base+'?k='+c;
+function draw(){$('gst').textContent=C.enabled?'شغّال':'متوقف';$('gst').className='st '+(C.enabled?'on':'off');
+const g=$('gtg');g.textContent=C.enabled?'إيقاف الكل':'تشغيل';g.className='tg '+(C.enabled?'off':'on');
+$('cnt').textContent='('+C.links.length+')';const tb=$('tb');tb.textContent='';
+if(!C.links.length){tb.innerHTML='<tr><td colspan="3" class="empty">مفيش لينكات لسه</td></tr>';return}
+for(const l of C.links){const tr=document.createElement('tr');
+const n=document.createElement('td');n.textContent=l.name;const cd=document.createElement('code');cd.textContent=url(l.code);n.append(document.createElement('br'),cd);
+const s=document.createElement('td');s.textContent=l.on?'شغّال':'موقوف';s.className=l.on?'on':'off';s.style.fontWeight='800';
+const a=document.createElement('td'),d=document.createElement('div');d.className='a';
+const cp=document.createElement('button');cp.textContent='نسخ';cp.onclick=async()=>{try{await navigator.clipboard.writeText(url(l.code));cp.textContent='اتنسخ ✓'}catch(e){prompt('انسخ اللينك',url(l.code))}};
+const tg=document.createElement('button');tg.textContent=l.on?'إيقاف':'تشغيل';tg.className='tg '+(l.on?'off':'on');tg.style.minWidth='80px';tg.onclick=()=>{l.on=!l.on;save((l.on?'تشغيل ':'إيقاف ')+l.name)};
+const del=document.createElement('button');del.textContent='حذف';del.onclick=()=>{if(confirm('حذف لينك «'+l.name+'»؟ اللي معاه اللينك مش هيقدر يفتحه تاني.')){C.links=C.links.filter(x=>x!==l);save('حذف '+l.name)}};
+d.append(cp,tg,del);a.append(d);tr.append(n,s,a);tb.append(tr)}}
+const code=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(8));return[...r].map(x=>a[x%a.length]).join('')};
+$('add').onclick=()=>{const n=$('nm').value.trim();if(!n){$('am').textContent='اكتب الاسم الأول';return}
+const l={name:n,code:code(),on:true,created:new Date().toISOString().slice(0,10)};C.links.unshift(l);$('nm').value='';$('am').textContent='اتعمل: '+url(l.code);save('لينك جديد '+n)};
+$('gtg').onclick=()=>{C.enabled=!C.enabled;save(C.enabled?'تشغيل المتتبع':'إيقاف المتتبع')};
+$('out').onclick=()=>{localStorage.removeItem('zbd_tok');location.reload()};
+async function enter(){$('lm').textContent='جاري الدخول…';try{await load();localStorage.setItem('zbd_tok',T);$('login').hidden=true;$('app').hidden=false;draw()}catch(e){$('lm').textContent='المفتاح غلط أو مالوش صلاحية على الريبو ('+e.message+').'}}
+$('go').onclick=()=>{T=$('tok').value.trim();if(T)enter()};
+$('tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+if(T)enter();
+</script>
+</body>
+</html>

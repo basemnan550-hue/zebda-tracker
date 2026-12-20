@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متتبع مذكرات الزبدة</title>
+<meta name="robots" content="noindex"><meta name="claude:search" content="حاسبة لعدد ورق مذكرات الزبدة المحلولة من منصة علا لكل صف دراسي من الرابع للثاني عشر. تختار الصفوف بمربعات اختيار فيظهر إجمالي الورق المطبوع وجه واحد. شريط أزرق فوق بالإجمالي وكروت للصفوف تحته.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mut:light-dark(#5b6b80,#9fb2c8);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#123a5c);--card:light-dark(#f3f8fc,#122238);--line:light-dark(#d9e6f1,#1f3550);--acc:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#10223a;padding:16px;position:sticky;top:0;z-index:3}
+header .w{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
+:root[data-theme=dark] header{color:#e8f1fa}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{color:#e8f1fa}}
+.w{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 4px;font-weight:800}
+header p{margin:0;font-size:15px;opacity:.85}
+.tot{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end}
+.tot b{display:block;font-size:clamp(34px,6vw,52px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.tot span{font-size:14px;opacity:.85}
+.tot .sheets{background:#10223a;color:#fff;border-radius:14px;padding:10px 18px;display:flex;align-items:baseline;gap:10px}
+.tot .sheets b{color:var(--acc)}
+.tot .sheets em{font-style:normal;font-weight:800;font-size:20px;color:var(--acc);margin-inline-start:6px}
+header.mini{padding:8px 16px}
+header.mini .ttl{display:none}
+header.mini .w{justify-content:center}
+header.mini .tot b{font-size:34px}
+header .ttl,header .tot b{transition:font-size .2s}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px Cairo,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sel{margin-inline-start:auto;font-size:14px;color:var(--mut)}
+main{padding:18px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.g{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.g.ck{border-color:var(--acc)}
+.g h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:20px}
+.g input{width:24px;height:24px;accent-color:var(--acc);margin:0;flex:none;cursor:pointer}
+.g h2 small{margin-inline-start:auto;font-size:15px;font-weight:600;color:var(--mut)}
+.g h2 small em{font-style:normal;color:var(--ink);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:4px 0;border-top:1px solid var(--line)}
+td:not(:first-child){text-align:left;white-space:nowrap;width:4.5em}
+td i{font-style:normal;color:var(--mut);font-size:12px}
+.note{color:var(--mut);font-size:13px;margin-top:18px}
+.g{cursor:default}.g label.h{cursor:pointer;display:block}
+.dl{margin-top:12px}
+.dl summary{list-style:none;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#10223a;color:#fff;font-weight:600;cursor:pointer}
+.dl summary::-webkit-details-marker{display:none}
+.dl[open] summary{background:var(--acc)}
+.dl div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dl a{flex:1 1 calc(50% - 6px);text-align:center;padding:9px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.dl a:hover{border-color:var(--acc);color:var(--acc)}
+.dl p{margin:8px 0 0;font-size:12px;color:var(--mut)}
+.bm{border:2px dashed var(--acc);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.bm .ext{margin:0 0 8px;color:var(--ink);font-size:15px}.bm h2{margin:0 0 6px;font-size:20px}.bm ol{margin:0;padding-inline-start:22px}.bm li{margin:4px 0}.bm p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.bmb{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;padding:8px 16px;border-radius:10px;cursor:grab;margin-inline-start:6px}
+#cp{min-height:36px;padding:0 12px;font-size:14px}
+.gdl{text-align:center;padding:6px 10px;display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:12px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;font-size:16px}
+.gdl:hover{filter:brightness(1.08)}
+.dl summary{background:transparent!important;color:var(--mut)!important;border:1px solid var(--line);min-height:40px!important;font-size:14px}
+.sl{display:flex;align-items:center;gap:8px;cursor:pointer}.sl input{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}
+.g{display:flex;flex-direction:column}.g table{margin-bottom:auto}
+.calc{border:2px solid var(--acc);border-radius:14px;padding:14px 18px;margin-bottom:18px;background:var(--card)}
+.calc h2{margin:0 0 10px;font-size:20px}
+.calc .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;flex:1 1 160px}
+.calc input{font:600 16px Cairo,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.calc .out{flex:2 1 260px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#10223a;color:#fff;border-radius:12px;padding:10px 16px;min-height:44px}
+.calc .out strong{font-size:clamp(24px,4vw,34px);color:var(--acc);font-weight:800}
+.calc .hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.chips span{font-size:14px;font-weight:700;min-width:3.2em}
+.ch{min-height:38px;padding:0 12px;font-size:14px;border-radius:999px}
+.ch.cl{border-color:#ffb27a}
+.ch.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dla{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800}
+.dla[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 20px Cairo,sans-serif;color:var(--ink)"><p id="gm">جاري التحميل…</p></div>
+<script>
+(async()=>{const k=new URLSearchParams(location.search).get('k')||'',gm=document.getElementById('gm');
+try{const r=await fetch('links.json?t='+Date.now(),{cache:'no-store'});const c=await r.json();
+const l=(c.links||[]).find(x=>x.code===k);
+if(!c.enabled){gm.textContent='المتتبع متوقف مؤقتًا. تواصل مع مكتبة ميكي ماوس.';return}
+if(!l||!l.on){gm.textContent='اللينك ده مش مفعّل. تواصل مع مكتبة ميكي ماوس.';return}
+document.getElementById('gate').remove()}catch(e){gm.textContent='تعذّر التحميل، جرّب تاني بعد شوية.'}})();
+</script>
+<header><div class="w">
+<div class="ttl"><h1>متتبع مذكرات الزبدة</h1>
+<p>الزبدة المحلولة من علا (كارت «مذكرة الزبدة»)، ولو المادة ملهاش كارت زبدة بتتحسب المذكرة الشاملة المحلولة. الكورس الأول، من غير الحاسوب. الورق وجه واحد (الورقة = صفحة).</p></div>
+<div class="tot">
+<div class="sheets"><b id="ts">0</b><span>ورقة وجه واحد</span><em id="hc"></em></div><span id="tp" hidden></span>
+</div>
+</div></header>
+<div class="bar"><div class="w">
+<button id="all">اختيار الكل</button>
+<button id="none">إلغاء الاختيار</button>
+<span class="sel" id="sel">علّم على صف كامل أو على مواد معينة</span>
+</div></div>
+<main><div class="w">
+<section class="calc"><h2>💰 حاسبة سعر الطباعة</h2>
+<div class="row">
+<label>سعر الورقة (د.ك)<input id="pr" type="number" inputmode="decimal" min="0" step="0.001" placeholder="مثلًا 0.010"></label>
+<label>عدد النسخ<input id="cn" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+<div class="out"><span>الورق: <b id="cs">0</b> ورقة × <b id="cc">1</b></span><strong id="ct">0.000 د.ك</strong></div>
+</div>
+<div class="chips"><span>أسود:</span><button type="button" class="ch" data-f="20">💰 20 فلس</button><button type="button" class="ch" data-f="25">💰 25 فلس</button><button type="button" class="ch" data-f="30">💰 30 فلس</button><button type="button" class="ch" data-f="35">💰 35 فلس</button><button type="button" class="ch" data-f="40">💰 40 فلس</button><button type="button" class="ch" data-f="45">💰 45 فلس</button><button type="button" class="ch" data-f="50">💰 50 فلس</button></div><div class="chips"><span>ملوّن:</span><button type="button" class="ch cl" data-f="80">💰 80 فلس</button><button type="button" class="ch cl" data-f="90">💰 90 فلس</button><button type="button" class="ch cl" data-f="100">💰 100 فلس</button><button type="button" class="ch cl" data-f="110">💰 110 فلس</button><button type="button" class="ch cl" data-f="120">💰 120 فلس</button><button type="button" class="ch cl" data-f="130">💰 130 فلس</button><button type="button" class="ch cl" data-f="140">💰 140 فلس</button><button type="button" class="ch cl" data-f="150">💰 150 فلس</button></div>
+<p class="hint">علّم على الصفوف أو المواد تحت، والسعر بيتحسب لوحده. سعر الورقة بيتحفظ على الجهاز ده.</p></section>
+<div class="grid" id="grid"></div>
+<p class="note">الأرقام متعدّة من ملفات علا يوم 18 ديسمبر 2026. الحساب على وجه واحد: كل صفحة = ورقة. الصف 10 بالمقرر العادي (من غير المسارات). القرآن والدستور مش محسوبين.</p>
+</div></main>
+<script>
+{
+const D=[["4", "الصف 4", [["الاجتماعيات", [33], "https://www.uula.com/kw/courses/115/social-studies/studyguides/1845/file?termId=186"], ["التربية الإسلامية", [13], "https://www.uula.com/kw/courses/114/islamic-studies/studyguides/1921/file?termId=183"], ["الرياضيات", [28], "https://www.uula.com/kw/courses/117/math/studyguides/1957/file?termId=184"], ["العلوم", [28], "https://www.uula.com/kw/courses/116/science/studyguides/1994/file?termId=185"], ["الإنجليزي", [22], "https://www.uula.com/kw/courses/118/english/studyguides/1809/file?termId=182"], ["العربي", [102], "https://www.uula.com/kw/courses/119/arabic/studyguides/2006/file?termId=181"]]], ["5", "الصف 5", [["الاجتماعيات", [31], "https://www.uula.com/kw/courses/112/social-studies/studyguides/1819/file?termId=192"], ["التربية الإسلامية", [17], "https://www.uula.com/kw/courses/113/islamic-studies/studyguides/1915/file?termId=189"], ["الرياضيات", [29], "https://www.uula.com/kw/courses/110/math/studyguides/1956/file?termId=190"], ["العلوم", [24], "https://www.uula.com/kw/courses/111/science/studyguides/1992/file?termId=191"], ["الإنجليزي", [28], "https://www.uula.com/kw/courses/109/english/studyguides/1807/file?termId=188"], ["العربي", [80], "https://www.uula.com/kw/courses/108/arabic/studyguides/2009/file?termId=187"]]], ["6", "الصف 6", [["الاجتماعيات", [22], "https://www.uula.com/kw/courses/75/social-studies/studyguides/1843/file?termId=137"], ["التربية الإسلامية", [25], "https://www.uula.com/kw/courses/53/islamic-studies/studyguides/1904/file?termId=92"], ["الرياضيات", [24], "https://www.uula.com/kw/courses/45/math/studyguides/1953/file?termId=80"], ["العلوم", [58], "https://www.uula.com/kw/courses/79/science/studyguides/1868/file?termId=130"], ["الإنجليزي", [20], "https://www.uula.com/kw/courses/72/english/studyguides/1947/file?termId=136"], ["العربي", [104], "https://www.uula.com/kw/courses/44/arabic/studyguides/1910/file?termId=78"]]], ["7", "الصف 7", [["الاجتماعيات (المذكرة الشاملة)", [77], "https://www.uula.com/kw/courses/42/social-studies/studyguides/131/file?termId=74"], ["التربية الإسلامية", [17], "https://www.uula.com/kw/courses/54/islamic-studies/studyguides/1906/file?termId=93"], ["الرياضيات", [25], "https://www.uula.com/kw/courses/41/math/studyguides/1952/file?termId=72"], ["العلوم", [47], "https://www.uula.com/kw/courses/78/science/studyguides/1864/file?termId=131"], ["الإنجليزي", [24], "https://www.uula.com/kw/courses/73/english/studyguides/1945/file?termId=135"], ["العربي", [104], "https://www.uula.com/kw/courses/43/arabic/studyguides/1918/file?termId=76"]]], ["8", "الصف 8", [["الاجتماعيات", [35], "https://www.uula.com/kw/courses/40/social-studies/studyguides/1841/file?termId=70"], ["التربية الإسلامية", [22], "https://www.uula.com/kw/courses/55/islamic-studies/studyguides/1960/file?termId=94"], ["الرياضيات", [30], "https://www.uula.com/kw/courses/39/math/studyguides/1892/file?termId=68"], ["العلوم", [68], "https://www.uula.com/kw/courses/77/science/studyguides/1860/file?termId=132"], ["الإنجليزي", [22], "https://www.uula.com/kw/courses/74/english/studyguides/1943/file?termId=134"], ["العربي", [49], "https://www.uula.com/kw/courses/70/arabic/studyguides/1870/file?termId=127"]]], ["9", "الصف 9", [["الاجتماعيات (المذكرة الشاملة)", [81], "https://www.uula.com/kw/courses/38/social-studies/studyguides/84/file?termId=66"], ["التربية الإسلامية", [27], "https://www.uula.com/kw/courses/56/islamic-studies/studyguides/1898/file?termId=95"], ["الرياضيات", [22], "https://www.uula.com/kw/courses/37/math/studyguides/1891/file?termId=64"], ["العلوم", [54], "https://www.uula.com/kw/courses/76/science/studyguides/1858/file?termId=133"], ["الإنجليزي", [23], "https://www.uula.com/kw/courses/36/english/studyguides/1941/file?termId=62"], ["العربي", [47], "https://www.uula.com/kw/courses/71/arabic/studyguides/1872/file?termId=126"]]], ["10a", "الصف 10", [["استكشاف 1 (المذكرة الشاملة)", [80], "https://www.uula.com/kw/courses/120/exploration-101/studyguides/1747/file?termId=207"], ["الأحياء", [38], "https://www.uula.com/kw/courses/49/biology/studyguides/1874/file?termId=84"], ["التربية الإسلامية", [44], "https://www.uula.com/kw/courses/50/islamic-studies/studyguides/1900/file?termId=86"], ["الرياضيات", [55], "https://www.uula.com/kw/courses/34/math/studyguides/1889/file?termId=58"], ["الفيزياء", [36], "https://www.uula.com/kw/courses/35/physics/studyguides/1835/file?termId=60"], ["الكيمياء", [64], "https://www.uula.com/kw/courses/57/chemistry/studyguides/1850/file?termId=101"], ["الإنجليزي", [89], "https://www.uula.com/kw/courses/32/english/studyguides/1934/file?termId=54"], ["العربي", [82], "https://www.uula.com/kw/courses/47/arabic/studyguides/1878/file?termId=82"], ["دولة الكويت (المذكرة الشاملة)", [105], "https://www.uula.com/kw/courses/33/state-of-kuwait/studyguides/133/file?termId=56"]]], ["11s", "الصف 11 علمي", [["الأحياء", [37], "https://www.uula.com/kw/courses/22/biology/studyguides/1876/file?termId=34"], ["التربية الإسلامية", [48], "https://www.uula.com/kw/courses/51/islamic-studies/studyguides/1908/file?termId=88"], ["الجيولوجيا", [23], "https://www.uula.com/kw/courses/26/geology/studyguides/1920/file?termId=42"], ["الرياضيات", [42], "https://www.uula.com/kw/courses/28/math/studyguides/1887/file?termId=46"], ["الفيزياء", [33], "https://www.uula.com/kw/courses/29/physics/studyguides/1831/file?termId=48"], ["الكيمياء", [32], "https://www.uula.com/kw/courses/58/chemistry/studyguides/1852/file?termId=100"], ["الإنجليزي", [24], "https://www.uula.com/kw/courses/24/english/studyguides/1937/file?termId=38"], ["العربي", [64], "https://www.uula.com/kw/courses/21/arabic/studyguides/1880/file?termId=32"]]], ["11l", "الصف 11 أدبي", [["الإحصاء", [12], "https://www.uula.com/kw/courses/30/statistics/studyguides/1894/file?termId=50"], ["التاريخ الإسلامي", [45], "https://www.uula.com/kw/courses/27/islamic-history/studyguides/1837/file?termId=44"], ["التربية الإسلامية", [48], "https://www.uula.com/kw/courses/51/islamic-studies/studyguides/1908/file?termId=88"], ["الجغرافيا والاقتصاد (المذكرة الشاملة)", [85], "https://www.uula.com/kw/courses/25/geography/studyguides/60/file?termId=40"], ["الإنجليزي", [24], "https://www.uula.com/kw/courses/24/english/studyguides/1937/file?termId=38"], ["العربي", [64], "https://www.uula.com/kw/courses/21/arabic/studyguides/1880/file?termId=32"], ["الفرنسي", [40], "https://www.uula.com/kw/courses/61/french/studyguides/1862/file?termId=106"], ["علم النفس", [27], "https://www.uula.com/kw/courses/62/psychology/studyguides/1849/file?termId=110"]]], ["12s", "الصف 12 علمي", [["الأحياء", [57], "https://www.uula.com/kw/courses/11/biology/studyguides/1856/file?termId=12"], ["التربية الإسلامية", [29], "https://www.uula.com/kw/courses/52/islamic-studies/studyguides/1902/file?termId=90"], ["الرياضيات", [51], "https://www.uula.com/kw/courses/16/math/studyguides/1885/file?termId=22"], ["الفيزياء", [40], "https://www.uula.com/kw/courses/19/physics/studyguides/1833/file?termId=28"], ["الكيمياء", [47], "https://www.uula.com/kw/courses/12/chemistry/studyguides/1854/file?termId=14"], ["الإنجليزي", [27], "https://www.uula.com/kw/courses/14/english/studyguides/1939/file?termId=18"], ["العربي", [63], "https://www.uula.com/kw/courses/10/arabic/studyguides/1882/file?termId=10"]]], ["12l", "الصف 12 أدبي", [["الإحصاء", [14], "https://www.uula.com/kw/courses/20/statistics/studyguides/1896/file?termId=30"], ["التربية الإسلامية", [29], "https://www.uula.com/kw/courses/52/islamic-studies/studyguides/1902/file?termId=90"], ["الجغرافيا (المذكرة الشاملة)", [76], "https://www.uula.com/kw/courses/15/geography/studyguides/128/file?termId=20"], ["الفلسفة", [13], "https://www.uula.com/kw/courses/18/philosophy/studyguides/1847/file?termId=26"], ["الإنجليزي", [27], "https://www.uula.com/kw/courses/14/english/studyguides/1939/file?termId=18"], ["العربي", [63], "https://www.uula.com/kw/courses/10/arabic/studyguides/1882/file?termId=10"], ["الفرنسي", [52], "https://www.uula.com/kw/courses/60/french/studyguides/1866/file?termId=107"], ["تاريخ العالم الحديث", [28], "https://www.uula.com/kw/courses/17/modern-history/studyguides/1839/file?termId=24"]]]];
+const link=(g,n)=>{const x=D.find(d=>d[0]===g)[2].find(y=>y[0]===n);return x&&x[2]};
+const sh=a=>a.reduce((s,p)=>s+p,0),pg=a=>a.reduce((s,p)=>s+p,0);
+const G=D.map(([id,name,subs])=>({id,name,subs,p:subs.reduce((s,x)=>s+pg(x[1]),0),s:subs.reduce((s,x)=>s+sh(x[1]),0)}));
+const grid=document.getElementById('grid');
+grid.innerHTML=G.map(g=>`<div class="g" id="c${g.id}"><label class="h"><h2><input type="checkbox" id="k${g.id}" data-g="${g.id}">${g.name}<small><em id="gs${g.id}">${g.s}</em> ورقة</small></h2></label><table>${g.subs.map(([n,a],i)=>`<tr><td><label class="sl"><input type="checkbox" class="sb" id="s${g.id}_${i}" data-g="${g.id}">${n}${a.length>1?` <i>(${a.join(' + ')})</i>`:''}</label></td><td>${sh(a)} ورقة</td></tr>`).join('')}<tr><td><b>الإجمالي</b></td><td><b>${g.s} ورقة</b></td></tr></table></div>`).join('');
+const fmt=n=>String(n),$=i=>document.getElementById(i);
+const subs=g=>g.subs.map((x,i)=>$('s'+g.id+'_'+i));
+function upd(){let s=0,n=[],spec=[],ng=0;for(const g of G){const b=subs(g),on=b.filter(x=>x.checked),k=$('k'+g.id);
+k.checked=on.length===b.length;k.indeterminate=on.length>0&&on.length<b.length;
+const gs=on.reduce((t,x)=>t+sh(g.subs[+x.id.split('_')[1]][1]),0);s+=gs;
+$('c'+g.id).classList.toggle('ck',on.length>0);
+if(on.length){ng++;n.push(on.length===b.length?g.name:g.name+' ('+on.length+' مواد)')}}
+$('ts').textContent=fmt(s);window.__sh=s;calc();$('sel').textContent=n.length?'المختار: '+n.join('، '):'علّم على صف كامل أو على مواد معينة'}
+grid.addEventListener('change',e=>{const t=e.target;if(t.id&&t.id[0]==='k'){const g=G.find(x=>x.id===t.dataset.g);subs(g).forEach(x=>x.checked=t.checked)}upd()});
+$('all').onclick=()=>{G.forEach(g=>subs(g).forEach(x=>x.checked=true));upd()};
+$('none').onclick=()=>{G.forEach(g=>subs(g).forEach(x=>x.checked=false));upd()};
+addEventListener('claude:export',e=>e.detail.setRows('#grid',G.flatMap(g=>g.subs.map(([n,a])=>({'الصف':g.name,'المادة':n,'الورق (وجه واحد)':sh(a)})))));
+function calc(){const p=parseFloat($('pr').value)||0,c=Math.max(1,parseInt($('cn').value)||1),t=(window.__sh||0)*c;$('cs').textContent=window.__sh||0;$('cc').textContent=c;$('ct').textContent=(t*p).toFixed(3)+' د.ك';$('hc').textContent=p&&t?'= '+(t*p).toFixed(3)+' د.ك'+(c>1?' ('+c+' نسخ)':''):''}
+try{const v=localStorage.getItem('zbd_price');if(v)$('pr').value=v}catch(e){}
+$('pr').addEventListener('input',()=>{try{localStorage.setItem('zbd_price',$('pr').value)}catch(e){}calc()});
+$('cn').addEventListener('input',calc);
+const mark=()=>{const f=Math.round((parseFloat($('pr').value)||0)*1000);document.querySelectorAll('.ch').forEach(b=>b.classList.toggle('on',+b.dataset.f===f))};
+document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{$('pr').value=(b.dataset.f/1000).toFixed(3);$('pr').dispatchEvent(new Event('input',{bubbles:true}))});
+$('pr').addEventListener('input',mark);mark();
+window.upd=upd;upd();
+const hd=document.querySelector('header');addEventListener('scroll',()=>{const y=scrollY;if(y>80)hd.classList.add('mini');else if(y<20)hd.classList.remove('mini')},{passive:true});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
